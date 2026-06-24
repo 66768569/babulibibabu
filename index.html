@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POE2 Stormweaver Build Guide — Runes of Aldur 0.5</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css" />
+  <style>
+
+    /* ============================================================
+       CSS VARIABLES — Light Mode
+    ============================================================ */
+    :root {
+      --color-background-primary:   #ffffff;
+      --color-background-secondary: #f4f4f0;
+      --color-background-tertiary:  #eaeae6;
+      --color-background-info:      #E6F1FB;
+      --color-background-success:   #EAF3DE;
+      --color-background-warning:   #FAEEDA;
+      --color-background-danger:    #FCEBEB;
+
+      --color-text-primary:   #1c1c1a;
+      --color-text-secondary: #5f5e5a;
+      --color-text-tertiary:  #888780;
+      --color-text-info:      #185FA5;
+      --color-text-success:   #3B6D11;
+      --color-text-warning:   #854F0B;
+      --color-text-danger:    #A32D2D;
+
+      --color-border-tertiary: rgba(0, 0, 0, 0.12);
+      --color-border-secondary: rgba(0, 0, 0, 0.25);
+      --color-border-primary:  rgba(0, 0, 0, 0.40);
+      --color-border-info:    #B5D4F4;
+      --color-border-success: #C0DD97;
+      --color-border-warning: #FAC775;
+      --color-border-danger:  #F7C1C1;
+
+      --font-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-mono:  'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+      --border-radius-sm: 4px;
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --border-radius-xl: 16px;
+    }
+
+    /* ============================================================
+       CSS VARIABLES — Dark Mode
+    ============================================================ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background-primary:   #1e1e1c;
+        --color-background-secondary: #252523;
+        --color-background-tertiary:  #2c2c2a;
+        --color-background-info:      #042C53;
+        --color-background-success:   #173404;
+        --color-background-warning:   #412402;
+        --color-background-danger:    #501313;
+
+        --color-text-primary:   #f0f0ee;
+        --color-text-secondary: #b4b2a9;
+        --color-text-tertiary:  #888780;
+        --color-text-info:      #85B7EB;
+        --color-text-success:   #97C459;
+        --color-text-warning:   #EF9F27;
+        --color-text-danger:    #F09595;
+
+        --color-border-tertiary: rgba(255, 255, 255, 0.12);
+        --color-border-secondary: rgba(255, 255, 255, 0.25);
+        --color-border-primary:  rgba(255, 255, 255, 0.40);
+        --color-border-info:    #0C447C;
+        --color-border-success: #27500A;
+        --color-border-warning: #633806;
+        --color-border-danger:  #791F1F;
+      }
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-text-primary);
+      background-color: var(--color-background-tertiary);
+      padding: 2rem 1rem;
+    }
+
+    h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+    h2 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1rem; }
+    h3 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: .6rem; }
+
+    /* ============================================================
+       PAGE WRAPPER
+    ============================================================ */
+    .page-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       PAGE HEADER
+    ============================================================ */
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-size: 13px;
+      color: var(--color-text-tertiary);
+    }
+
+    /* ============================================================
+       WIDGET CONTAINER
+    ============================================================ */
+    .widget {
+      background: var(--color-background-primary);
+      border-radius: var(--border-radius-xl);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 1.5rem;
+    }
+
+    /* ============================================================
+       TAB BAR
+    ============================================================ */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      padding: 0 0 1rem;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 6px 14px;
+      border-radius: var(--border-radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      border: 0.5px solid var(--color-border-tertiary);
+      background: transparent;
+      color: var(--color-text-secondary);
+      font-family: var(--font-sans);
+      transition: background .15s, color .15s;
+    }
+
+    .tab.active {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+      border-color: transparent;
+      font-weight: 500;
+    }
+
+    .tab:hover:not(.active) {
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+    }
+
+    /* ============================================================
+       PANELS
+    ============================================================ */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ============================================================
+       SECTION LABEL
+    ============================================================ */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: .75rem;
+    }
+
+    /* ============================================================
+       KPI GRID
+    ============================================================ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: .9rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem 1.25rem;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ============================================================
+       BADGES
+    ============================================================ */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: var(--border-radius-md);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .b-blue    { background: var(--color-background-info);    color: var(--color-text-info);    }
+    .b-green   { background: var(--color-background-success); color: var(--color-text-success); }
+    .b-amber   { background: var(--color-background-warning); color: var(--color-text-warning); }
+    .b-red     { background: var(--color-background-danger);  color: var(--color-text-danger);  }
+
+    /* ============================================================
+       GEM PILLS
+    ============================================================ */
+    .gem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      margin: 2px 3px 2px 0;
+      border: 0.5px solid;
+    }
+
+    .gem-main   { background: var(--color-background-info);    color: var(--color-text-info);    border-color: transparent; }
+    .gem-sup    { background: var(--color-background-secondary); color: var(--color-text-secondary); border-color: var(--color-border-tertiary); }
+    .gem-util   { background: var(--color-background-success); color: var(--color-text-success); border-color: transparent; }
+    .gem-spirit { background: #EEEDFE; color: #3C3489; border-color: transparent; }
+
+    @media (prefers-color-scheme: dark) {
+      .gem-spirit { background: #26215C; color: #AFA9EC; }
+    }
+
+    /* ============================================================
+       STEP ROWS
+    ============================================================ */
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-body { flex: 1; }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider {
+      height: 0.5px;
+      background: var(--color-border-tertiary);
+      margin: 1.25rem 0;
+    }
+
+    /* ============================================================
+       GEAR SLOTS
+    ============================================================ */
+    .gear-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .gear-row { grid-template-columns: 1fr; }
+    }
+
+    .gear-slot {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: .75rem;
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+    }
+
+    .gear-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: var(--border-radius-md);
+      background: var(--color-background-info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gear-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .gear-desc {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       ALERT BOXES
+    ============================================================ */
+    .warning-box,
+    .info-box,
+    .success-box {
+      border-radius: var(--border-radius-md);
+      padding: .75rem 1rem;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .warning-box {
+      background: var(--color-background-warning);
+      border: 0.5px solid var(--color-border-warning);
+      color: var(--color-text-warning);
+    }
+
+    .info-box {
+      background: var(--color-background-info);
+      border: 0.5px solid var(--color-border-info);
+      color: var(--color-text-info);
+    }
+
+    .success-box {
+      background: var(--color-background-success);
+      border: 0.5px solid var(--color-border-success);
+      color: var(--color-text-success);
+    }
+
+    /* ============================================================
+       ASCENDANCY CARDS
+    ============================================================ */
+    .asc-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 520px) {
+      .asc-row { grid-template-columns: 1fr; }
+    }
+
+    .asc-card {
+      border-radius: var(--border-radius-md);
+      padding: .85rem;
+      border: 0.5px solid var(--color-border-tertiary);
+      background: var(--color-background-primary);
+    }
+
+    .asc-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .asc-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .asc-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       PASSIVE ROWS
+    ============================================================ */
+    .passive-row {
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+    }
+
+    .passive-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .passive-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 3px;
+    }
+
+    .passive-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    .passive-threshold {
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       RUNE CARDS
+    ============================================================ */
+    .rune-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .rune-card {
+      border-radius: var(--border-radius-md);
+      padding: .85rem;
+      border: 0.5px solid var(--color-border-tertiary);
+      background: var(--color-background-primary);
+    }
+
+    .rune-tier {
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .rune-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 3px;
+    }
+
+    .rune-effect {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       UTILITY TEXT COLORS
+    ============================================================ */
+    .t-blue  { color: var(--color-text-info);    }
+    .t-red   { color: var(--color-text-danger);  }
+    .t-green { color: var(--color-text-success); }
+
+    /* ============================================================
+       PROGRESSION STRIP
+    ============================================================ */
+    .prog-strip {
+      display: flex;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .prog-phase {
+      flex: 1;
+      min-width: 140px;
+      padding: .85rem;
+      background: var(--color-background-secondary);
+      border: 0.5px solid var(--color-border-tertiary);
+    }
+
+    .prog-phase:first-child { border-radius: var(--border-radius-md) 0 0 var(--border-radius-md); }
+    .prog-phase:last-child  { border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; }
+
+    .prog-phase:not(:first-child) { border-left: none; }
+
+    @media (max-width: 560px) {
+      .prog-phase {
+        border-radius: 0 !important;
+        border-left: 0.5px solid var(--color-border-tertiary) !important;
+        border-top: none;
+      }
+      .prog-phase:first-child {
+        border-top: 0.5px solid var(--color-border-tertiary);
+        border-radius: var(--border-radius-md) var(--border-radius-md) 0 0 !important;
+      }
+      .prog-phase:last-child {
+        border-radius: 0 0 var(--border-radius-md) var(--border-radius-md) !important;
+      }
+    }
+
+    .prog-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 3px;
+    }
+
+    .prog-sub {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    /* ============================================================
+       TWO-COLUMN CARD GRID
+    ============================================================ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       LIST INSIDE CARD
+    ============================================================ */
+    .card ul {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      padding-left: 1.1rem;
+      line-height: 2;
+    }
+
+    /* ============================================================
+       AMULET ANOINT / DETAIL ROW
+    ============================================================ */
+    .detail-row {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.9;
+    }
+
+    .detail-row strong {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>⚡ Stormweaver Build Guide — Runes of Aldur</h1>
+    <p>Path of Exile 2 · Patch 0.5.3 · Return of the Ancients</p>
+  </div>
+
+  <!-- MAIN WIDGET -->
+  <div class="widget">
+
+    <!-- TAB BAR -->
+    <div class="tab-bar" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true"  onclick="switchTab('overview')">   <i class="ti ti-storm"          aria-hidden="true"></i> Overview</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('campaign')">   Campaign</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('ascendancy')"> Ascendancy</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('gems')">       Skill gems</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('gear')">       Gear</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('passive')">    Passive tree</button>
+      <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('runes')">      Runes of Aldur</button>
+    </div>
+
+    <!-- ======================================================
+         PANEL: OVERVIEW
+    ====================================================== -->
+    <div id="tab-overview" class="panel active" role="tabpanel">
+
+      <div class="info-box">
+        <i class="ti ti-info-circle" aria-hidden="true" style="margin-right:5px"></i>
+        <strong>Patch 0.5.3 current.</strong> Shock now lasts 8 seconds (buffed). Staffs received additional support. Cold Infusions intact. No meaningful nerfs to the core. Proceed without fear.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Build tier</div>    <div class="kpi-val">S</div>        <div class="kpi-sub">Runes of Aldur</div></div>
+        <div class="kpi"><div class="kpi-label">Difficulty</div>    <div class="kpi-val">Easy</div>     <div class="kpi-sub">2-button clear</div></div>
+        <div class="kpi"><div class="kpi-label">Endgame DPS</div>   <div class="kpi-val">20M+</div>     <div class="kpi-sub">Min-maxed CoC</div></div>
+        <div class="kpi"><div class="kpi-label">Unique items</div>  <div class="kpi-val">0</div>        <div class="kpi-sub">To start league</div></div>
+        <div class="kpi"><div class="kpi-label">Core unique</div>   <div class="kpi-val">Snakepit</div> <div class="kpi-sub">For endgame CoC</div></div>
+      </div>
+
+      <h3>Build progression path</h3>
+      <div class="prog-strip">
+        <div class="prog-phase">
+          <div class="badge b-blue"  style="margin-bottom:6px">Phase 1</div>
+          <div class="prog-title">Spark Stormweaver</div>
+          <div class="prog-sub">Campaign → Yellow maps<br>Zero unique dependency</div>
+        </div>
+        <div class="prog-phase">
+          <div class="badge b-green" style="margin-bottom:6px">Phase 2</div>
+          <div class="prog-title">Archmage Spark</div>
+          <div class="prog-sub">Budget endgame<br>Stack max mana</div>
+        </div>
+        <div class="prog-phase">
+          <div class="badge b-amber" style="margin-bottom:6px">Phase 3</div>
+          <div class="prog-title">Spark + CoC Comet</div>
+          <div class="prog-sub">T10+ maps<br>Needs 181+ Spirit</div>
+        </div>
+        <div class="prog-phase">
+          <div class="badge b-red"   style="margin-bottom:6px">Phase 4</div>
+          <div class="prog-title">Frostbolt CoC Comet</div>
+          <div class="prog-sub">Min-max endgame<br>Permafreeze bosses</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-thumb-up" aria-hidden="true"></i> Strengths</div>
+          <ul>
+            <li>Screens cleared automatically with CoC</li>
+            <li>Permafreeze prevents bosses from acting</li>
+            <li>Mana = damage (Archmage) = defense (MoM)</li>
+            <li>Zero required uniques to league start</li>
+            <li>Scales well from zero to pinnacle content</li>
+            <li>Shock buff (8s) greatly improves damage</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-thumb-down" aria-hidden="true"></i> Weaknesses</div>
+          <ul>
+            <li>Mana sustain requires careful management</li>
+            <li>Not a face-tank build — defense = offense</li>
+            <li>CoC transition needs exact Spirit thresholds</li>
+            <li>Visual chaos at endgame (comet spam)</li>
+            <li>Call of Brotherhood requires Heart of Storm</li>
+            <li>Snakepit needed for best Frostbolt variant</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /overview -->
+
+    <!-- ======================================================
+         PANEL: CAMPAIGN
+    ====================================================== -->
+    <div id="tab-campaign" class="panel" role="tabpanel">
+
+      <div class="info-box">The campaign uses <strong>Spark</strong> as the primary skill from Act 1 all the way through to yellow maps. <strong>Arc</strong> is a viable alternative (starts at level 14). Both share the same Stormweaver ascendancy path.</div>
+
+      <div class="section-label">Act-by-act progression (Spark variant)</div>
+
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Act 1 — starting gems</div>
+          <div class="step-desc">
+            Sorceress starts with <span class="gem-pill gem-main">Spark</span>. Craft <span class="gem-pill gem-sup">Frost Bomb</span> as second gem. Pick up a Changeling Talisman from vendor for Weapon Set 2 — Werewolf form speeds up dodge rolls during the campaign.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Act 1 — Orb of Storms added</div>
+          <div class="step-desc">
+            Equip <span class="gem-pill gem-main">Orb of Storms</span> + <span class="gem-pill gem-sup">Unleash</span> + <span class="gem-pill gem-sup">Overabundance I</span>. This drops 2 Orbs per cast. Pre-drop Orbs, then fire Spark through them for massive chaining damage. Add <span class="gem-pill gem-util">Flame Wall</span> — fire Spark through it for a bonus. Add <span class="gem-pill gem-spirit">Mana Remnants</span> as your first Spirit gem.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Act 2 — First Ascendancy (Trial of the Sekhemas)</div>
+          <div class="step-desc">
+            Complete Trial of the Sekhemas ASAP. Take <strong>Storm's Recollection</strong> — generates 6 Lightning Infusions per cast of Orb of Storms. Frost Bomb generates Cold Infusions to boost Spark. Equip Frost Bomb in Weapon Set 2 to scale exposure duration.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Act 3 — Triple Orb of Storms</div>
+          <div class="step-desc">
+            Pick up the +1 Orb of Storms limit node on the passive tree. You now have 3 simultaneous Orbs all chaining lightning across packs while Spark generates constant infusions. Complete Trial of Chaos (aim for level 40) for second Ascendancy.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Act 3 Cruel → early maps</div>
+          <div class="step-desc">
+            Add <span class="gem-pill gem-util">Mana Tempest</span> — use it proactively before dangerous packs/rituals. Add <span class="gem-pill gem-util">Sigil of Power</span> via Chiming Staff in Weapon Set 2 for boss bursting. Focus on finding a Voltaic Staff — its innate <span class="gem-pill gem-main">Lightning Bolt</span> (link Unleash) provides strong burst damage.
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Arc variant — alternative start (level 14)</div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">Arc Stormweaver specifics</div>
+        <div class="detail-row">
+          Craft <span class="gem-pill gem-main">Arc</span> from an Uncut Spirit Gem at level 14. Link <span class="gem-pill gem-sup">Chain I</span> + <span class="gem-pill gem-sup">Rapid Casting I</span>. Arc chains 6 times at gem level 1. Pre-cast Orb of Storms twice before each pack, then Arc through it.<br><br>
+          The <strong>Levinstone</strong> ring (reworked in 0.5 to +1 chain per cast for all Lightning skills) is the best mid-budget Arc ring — equip at yellow maps. Pair with <strong>Keeper of the Arc</strong> helmet (buffed to 240–340% Armour + ES in 0.5). At T11 take the <strong>Branching Bolts</strong> passive node for Fork synergy. Swap to Chain support in Weapon Set 2 for pinnacle bosses (Fork penalizes single-target).
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <i class="ti ti-alert-triangle" aria-hidden="true" style="margin-right:5px"></i>
+        <strong>Do NOT</strong> transition to Cast on Critical before T10+ maps with 181+ Spirit available. Earlier transitions waste currency and create dangerous survivability gaps.
+      </div>
+
+    </div><!-- /campaign -->
+
+    <!-- ======================================================
+         PANEL: ASCENDANCY
+    ====================================================== -->
+    <div id="tab-ascendancy" class="panel" role="tabpanel">
+
+      <div class="section-label">Recommended ascendancy order</div>
+
+      <div class="asc-row">
+        <div class="asc-card" style="border:2px solid var(--color-border-info)">
+          <div class="asc-num">1st — Act 2 Trial of the Sekhemas</div>
+          <div class="asc-name">⚡ Storm's Recollection</div>
+          <div class="asc-desc">Each cast of Orb of Storms generates 6 Lightning Infusions. Infusion-empowered Arc deals 200% more damage and chains 6 additional times. Infusion-empowered Spark amplifies clear dramatically. Take this first, immediately.</div>
+        </div>
+        <div class="asc-card">
+          <div class="asc-num">2nd — Act 3 Trial of Chaos</div>
+          <div class="asc-name">🌬️ Constant Gale</div>
+          <div class="asc-desc">Grants permanent Arcane Surge — increases Cast Speed and Mana Regeneration Rate at all times. Also enables Archmage scaling since it keeps you buffed continuously without needing to manage Surge uptime manually.</div>
+        </div>
+        <div class="asc-card">
+          <div class="asc-num">3rd — endgame trial</div>
+          <div class="asc-name">💛 Heart of the Storm</div>
+          <div class="asc-desc"><strong>Required</strong> if using Call of the Brotherhood ring. Without this node you cannot apply Shock after equipping that ring. Also grants double Shock application. Shock now lasts 8 seconds (buffed in 0.5) for a large sustained damage bonus.</div>
+        </div>
+        <div class="asc-card">
+          <div class="asc-num">4th — pinnacle trial</div>
+          <div class="asc-name">🌩️ Shaper of Storms</div>
+          <div class="asc-desc">Cold infusions via Elemental Equilibrium. Lightning damage can Shock via any element — your Frostbolt cold hits can shock enemies. This is the keystone enabling the full CoC Comet min-max where cold crit = shock = Comet rains down. Rain Dancer is also viable as a 4th choice.</div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <i class="ti ti-alert-triangle" aria-hidden="true" style="margin-right:5px"></i>
+        If you equip <strong>Call of the Brotherhood</strong> before getting Heart of the Storm, your build loses the ability to apply Shock entirely. Respec from Constant Gale first (~12,000 gold at the Hooded One).
+      </div>
+
+      <div class="info-box">
+        The 4th ascendancy (Shaper of Storms) is the unlock that makes Frostbolt shock enemies with cold damage — enabling the full CoC Comet endgame: every Frostbolt crit → shock → Comet rains from the sky automatically.
+      </div>
+
+    </div><!-- /ascendancy -->
+
+    <!-- ======================================================
+         PANEL: SKILL GEMS
+    ====================================================== -->
+    <div id="tab-gems" class="panel" role="tabpanel">
+
+      <div class="section-label">Phase 1 — campaign (Spark build)</div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-title">Weapon Set 1 — main damage</div>
+        <div>
+          <span class="gem-pill gem-main">Spark</span>
+          <span class="gem-pill gem-sup">Unleash</span>
+          <span class="gem-pill gem-sup">Rapid Casting</span>
+          <span class="gem-pill gem-sup">Projectile Acceleration III</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-main">Orb of Storms</span>
+          <span class="gem-pill gem-sup">Unleash</span>
+          <span class="gem-pill gem-sup">Overabundance I</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-util">Flame Wall</span>
+          <span class="gem-pill gem-sup">Prolonged Duration</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-spirit">Mana Remnants</span>
+          <span class="gem-pill gem-spirit">Arcane Surge</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-title">Weapon Set 2 — utility / boss prep</div>
+        <div>
+          <span class="gem-pill gem-util">Frost Bomb</span>
+          <span class="gem-pill gem-sup">Long Fuse II</span>
+          <span class="gem-pill gem-sup">Prolonged Duration II</span>
+        </div>
+        <p style="margin-top:6px;font-size:11px;color:var(--color-text-secondary)">Chiming Staff — unlocks Sigil of Power for boss DPS. Set Elemental Weakness here too.</p>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Phase 3 — Spark + Cast on Critical Comet (T10+ maps, 181+ Spirit)</div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-title">Weapon Set 1 — CoC setup</div>
+        <div>
+          <span class="gem-pill gem-main">Spark</span>
+          <span class="gem-pill gem-sup">Rapid Casting</span>
+          <span class="gem-pill gem-sup">Projectile Acceleration III</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-main">Orb of Storms</span>
+          <span class="gem-pill gem-sup">Unleash</span>
+          <span class="gem-pill gem-sup">Overabundance I</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-main">Comet</span>
+          <span class="gem-pill gem-spirit">Cast on Critical</span>
+          <span class="gem-pill gem-sup">Concentrated Effect</span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="gem-pill gem-spirit">Mana Remnants</span>
+          <span class="gem-pill gem-spirit">Convalescence</span>
+          <span class="gem-pill gem-spirit">Cast on Shock</span>
+        </div>
+        <p style="margin-top:6px;font-size:11px;color:var(--color-text-secondary)">
+          CoC energy: Normal = 1 · Magic = 2 · Rare = 5 · Unique = 20. Comet costs 300 energy — needs multiple frozen packs.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-title">Weapon Set 2 — boss prep</div>
+        <div>
+          <span class="gem-pill gem-util">Mana Tempest</span>
+          <span class="gem-pill gem-util">Sigil of Power</span>
+          <span class="gem-pill gem-util">Elemental Weakness</span>
+          <span class="gem-pill gem-util">Frost Bomb</span>
+        </div>
+        <p style="margin-top:6px;font-size:11px;color:var(--color-text-secondary)">Keep Elemental Weakness + Frost Bomb active 100% of the time on bosses. Use Mana Tempest BEFORE dangerous encounters — not during.</p>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Phase 4 — Frostbolt Cast on Crit Comet (min-max endgame)</div>
+
+      <div class="info-box">
+        <i class="ti ti-snowflake" aria-hidden="true" style="margin-right:5px"></i>
+        Requires <strong>Snakepit ring</strong>. Before acquiring it, play Ice Nova for clear + Frost Darts for single target. Once equipped, Frostbolt detonates on impact instead of piercing — enabling shotgun-style CoC Comet explosions.
+      </div>
+
+      <div class="card">
+        <div class="card-title">Frostbolt CoC rotation</div>
+        <div class="detail-row">
+          1. Cast <span class="gem-pill gem-util">Frost Wall</span> on top of monsters<br>
+          2. Detonate Ice Crystals with <span class="gem-pill gem-main">Frostbolt</span> + <span class="gem-pill gem-util">Snap</span><br>
+          3. When Snap is on cooldown, use <span class="gem-pill gem-main">Ice Nova</span><br>
+          4. Each crit → Cast on Critical energy → <span class="gem-pill gem-main">Comet</span> rains down automatically<br>
+          5. Weapon swap for <span class="gem-pill gem-util">Sigil of Power</span> during boss phases
+        </div>
+      </div>
+
+    </div><!-- /gems -->
+
+    <!-- ======================================================
+         PANEL: GEAR
+    ====================================================== -->
+    <div id="tab-gear" class="panel" role="tabpanel">
+
+      <div class="section-label">Campaign gear priorities</div>
+      <div class="gear-row">
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-wand" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Weapon: Voltaic Staff</div>
+            <div class="gear-desc">Innate Lightning Bolt skill (link Unleash). Socket Lesser Storm Rune via Artificer's Orb. Use Wand + Focus if it gives more damage output.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-run" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Boots: 10%+ movement speed</div>
+            <div class="gear-desc">First boots upgrade. Campaign clear speed is heavily movement-gated. Get these early from the vendor or vendor refresh.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-shield" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Armour / Helm / Gloves / Belt</div>
+            <div class="gear-desc">Life + Energy Shield hybrid. Prioritize resistances to cap at 75%. INT on gear scales spell damage directly via Archmage.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-ring" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Rings + Amulet</div>
+            <div class="gear-desc">Cast speed on rings/amulet. Max Mana where possible. Flowing Raiment body base for free extra Mana Regen.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Endgame core uniques</div>
+
+      <div class="gear-row">
+        <div class="gear-slot" style="background:var(--color-background-info)">
+          <div class="gear-icon" style="background:var(--color-background-secondary)">
+            <i class="ti ti-ring" aria-hidden="true" style="color:var(--color-text-info)"></i>
+          </div>
+          <div>
+            <div class="gear-name" style="color:var(--color-text-info)">Snakepit (ring) ★ Core</div>
+            <div class="gear-desc" style="color:var(--color-text-info)">Frostbolt detonates on hit instead of piercing → shotgun explosions on CoC Comet. Without it, play Ice Nova + Frost Darts.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-ring" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Call of the Brotherhood</div>
+            <div class="gear-desc">Converts lightning to cold for CoC proc. <strong>Requires Heart of the Storm ascendancy</strong> or you lose Shock entirely.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-ring" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Levinstone (Arc variant)</div>
+            <div class="gear-desc">0.5 rework: +1 chain per cast for all Lightning skills. Adds a full extra jump to every Arc projectile. Equip at yellow maps.</div>
+          </div>
+        </div>
+        <div class="gear-slot">
+          <div class="gear-icon"><i class="ti ti-helmet" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
+          <div>
+            <div class="gear-name">Keeper of the Arc (Arc variant)</div>
+            <div class="gear-desc">Buffed to 240–340% Armour + ES in 0.5. Socket a Stag Idol for 15% chance to Fork bonus. Competitive ES helmet.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Endgame stat targets</div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Energy Shield</div>  <div class="kpi-val">6,000+</div> <div class="kpi-sub">Before taking CI</div></div>
+        <div class="kpi"><div class="kpi-label">Max Mana</div>       <div class="kpi-val">3,000+</div> <div class="kpi-sub">Before CoC transition</div></div>
+        <div class="kpi"><div class="kpi-label">Spirit</div>         <div class="kpi-val">181+</div>   <div class="kpi-sub">Required for CoC</div></div>
+        <div class="kpi"><div class="kpi-label">Crit Chance</div>    <div class="kpi-val">60%+</div>   <div class="kpi-sub">Frostbolt before swap</div></div>
+        <div class="kpi"><div class="kpi-label">Resistances</div>    <div class="kpi-val">75%</div>    <div class="kpi-sub">All elements capped</div></div>
+      </div>
+
+      <div class="info-box">
+        <i class="ti ti-snowflake" aria-hidden="true" style="margin-right:5px"></i>
+        <strong>Defense philosophy:</strong> Campaign = Life + ES hybrid. Endgame = Chaos Inoculation + 6,000+ ES. CI makes you immune to Chaos damage and bleeding, removing Chaos resist as a gear concern and simplifying itemization significantly.
+      </div>
+
+      <div class="section-label">Jewel priorities</div>
+      <div class="card">
+        <div class="detail-row">
+          • <strong>2× Recover 2% of Maximum Mana on Kill</strong> — mandatory for mapping mana sustain<br>
+          • <strong>% Maximum Energy Shield</strong> — mandatory mod on all jewels<br>
+          • Shock / Ailment Magnitude nodes<br>
+          • Megalomaniac: Frazzled (chain ext), The Spring Hare (mana on kill), Calibration (crit accuracy)
+        </div>
+      </div>
+
+    </div><!-- /gear -->
+
+    <!-- ======================================================
+         PANEL: PASSIVE TREE
+    ====================================================== -->
+    <div id="tab-passive" class="panel" role="tabpanel">
+
+      <div class="info-box">
+        Philosophy: <strong>Mana first. Intelligence second. Everything else follows.</strong> Mana = damage (Archmage) + defense (Mind Over Matter). Never take MoM or CI below their thresholds — it kills you faster than enemies do.
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Mana clusters <span class="badge b-blue" style="margin-left:6px;font-size:10px">Top priority</span></div>
+        <div class="passive-desc">4% Maximum Mana nodes are rare on the tree. Stormweaver ascendancy supplies additional ones via Constant Gale. Prioritize every cluster within reach. Target 3,000+ mana before any CoC transition.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Intelligence</div>
+        <div class="passive-desc">Scales spell damage alongside mana when Archmage is active. INT-heavy clusters serve double duty. After taking enough Str/Dex for gem requirements, invest all remaining attribute points into INT.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Mind Over Matter <span class="badge b-amber" style="margin-left:6px;font-size:10px">Threshold gated</span></div>
+        <div class="passive-desc">Converts 30% of incoming damage to Mana instead of Life. Excellent defense layer when properly funded.</div>
+        <div class="passive-threshold t-red">⚠ Take ONLY after 3,000+ mana AND 3,000+ Energy Shield. Below those thresholds it kills you faster than monsters do.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Eldritch Battery</div>
+        <div class="passive-desc">ES converts to Mana pool. Saves 6–8 passive points vs pathing to separate mana nodes. Pair with Mind Over Matter for synergy.</div>
+        <div class="passive-threshold t-red">⚠ Same caveat as MoM — don't take it underfunded. The ES-to-mana conversion only pays off with sufficient base ES.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Chaos Inoculation <span class="badge b-red" style="margin-left:6px;font-size:10px">Endgame only</span></div>
+        <div class="passive-desc">Sets max Life to 1, makes you immune to Chaos damage and bleeding. Removes Chaos resist as a gear concern entirely.</div>
+        <div class="passive-threshold t-red">⚠ Only take with 2,500–3,000+ ES. The squishy window between taking CI and building sufficient ES is where most players inexplicably die.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Branching Bolts (Arc variant)</div>
+        <div class="passive-desc">Enhances fork-type behavior on lightning projectiles. Found in the Stormweaver cluster. Take by T11 maps. Unchanged through 0.5.1.</div>
+        <div class="passive-threshold t-green">✓ Boss exception: swap to Chain support in secondary weapon set — Fork's 30% single-target penalty hurts on pinnacle bosses.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Alternating Current</div>
+        <div class="passive-desc">Shock Magnitude buff synergizing with Heart of the Storm double-shock. Take after second ascendancy + Shaper of Storms allocation.</div>
+      </div>
+
+      <div class="passive-row">
+        <div class="passive-title">Efficient Inscriptions <span class="badge b-green" style="margin-left:6px;font-size:10px">QoL</span></div>
+        <div class="passive-desc">Reduces Spirit reservation of Cast on Critical. Apply 20% quality to the Cast on Critical gem alongside this node to comfortably hit the 181 Spirit threshold. Also consider Conservative Casting on the amulet anoint.</div>
+      </div>
+
+    </div><!-- /passive -->
+
+    <!-- ======================================================
+         PANEL: RUNES OF ALDUR
+    ====================================================== -->
+    <div id="tab-runes" class="panel" role="tabpanel">
+
+      <div class="info-box">
+        <i class="ti ti-rune" aria-hidden="true" style="margin-right:5px"></i>
+        Runes are socketed into items via <strong>Artificer's Orb</strong>. The first Remnant encounter in Mastodon Badlands drops a guaranteed <strong>Lesser Jeweller's Orb</strong>. Megaliths in endgame maps are your primary source for rare high-tier runes.
+      </div>
+
+      <div class="section-label">Top runes for Stormweaver</div>
+
+      <div class="rune-grid">
+        <div class="rune-card" style="border:2px solid var(--color-border-info)">
+          <div class="rune-tier" style="color:var(--color-text-info)">S-tier</div>
+          <div class="rune-name">Aldur's Legacy</div>
+          <div class="rune-effect">Build-defining rune from Megaliths. High priority chase item in endgame maps — farms well alongside density-boosted atlas passives.</div>
+        </div>
+        <div class="rune-card" style="border:2px solid var(--color-border-info)">
+          <div class="rune-tier" style="color:var(--color-text-info)">S-tier</div>
+          <div class="rune-name">Serle's Triumph</div>
+          <div class="rune-effect">Top-tier damage rune. Hunt from Megaliths in maps. Check currency exchange — high demand from crafters early league.</div>
+        </div>
+        <div class="rune-card">
+          <div class="rune-tier" style="color:var(--color-text-warning)">A-tier</div>
+          <div class="rune-name">Lesser Storm Rune</div>
+          <div class="rune-effect">First socket use: augment Voltaic Staff with this, Lesser Glacial Rune, or Lesser Desert Rune from Act 1 onwards. Immediate damage boost.</div>
+        </div>
+        <div class="rune-card">
+          <div class="rune-tier" style="color:var(--color-text-warning)">A-tier</div>
+          <div class="rune-name">Cadigan's Epiphany</div>
+          <div class="rune-effect">Valuable sell item early league. Check currency exchange price before using — often worth selling to fund gear upgrades.</div>
+        </div>
+        <div class="rune-card">
+          <div class="rune-tier" style="color:var(--color-text-success)">B-tier</div>
+          <div class="rune-name">Katla's Gloom</div>
+          <div class="rune-effect">Cold/lightning synergy rune. Useful for Frostbolt CoC transition. Fetches a strong price on currency exchange early league.</div>
+        </div>
+        <div class="rune-card">
+          <div class="rune-tier" style="color:var(--color-text-success)">B-tier</div>
+          <div class="rune-name">Lesser Iron Rune</div>
+          <div class="rune-effect">General damage augment. Safe secondary slot choice if no elemental rune is available. Good for campaign and early maps.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Runeforging mechanics</div>
+
+      <div class="two-col" style="margin-bottom:1rem">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-hammer" aria-hidden="true"></i> How socketing works</div>
+          <div class="detail-row">
+            1. Use an Artificer's Orb to generate Sockets on gear<br>
+            2. Augment the socket with your chosen Rune<br>
+            3. Remnant slots range 2–7 (more slots = harder encounter but more options)<br>
+            4. Socket runes into item gear for immediate stat benefits
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-shield-half" aria-hidden="true"></i> Runic Ward</div>
+          <div class="detail-row">
+            Verisium adds Runic Ward to armor's implicit. Functions as an <strong>extra life pool</strong> after HP drops to 1 — giving you a recovery window. Excellent defensive layer. Prioritize socketing on body armor first.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Atlas strategy for Stormweaver</div>
+      <div class="card">
+        <div class="detail-row">
+          • Prioritize <strong>Megaliths</strong> in maps for rare rune drops (Aldur's Legacy, Serle's Triumph)<br>
+          • Use <strong>density-boosting Atlas passives</strong> — Fork effectiveness scales with enemy density (Arc variant)<br>
+          • Select <strong>Jado</strong> as Atlas Master — 20% chance to double Explicit affix effect from tablets<br>
+          • For Fracturing Orbs: T15/T16 City Biome maps (Vaal City, Faridun City) with 4 Breach Tablets<br>
+          • Kalguuran Skills (21 new in 0.5) consume Runic Ward instead of Mana — consider Runic Ward scaling on gear
+        </div>
+      </div>
+
+    </div><!-- /runes -->
+
+  </div><!-- /.widget -->
+</div><!-- /.page-wrapper -->
+
+<script>
+  function switchTab(id) {
+    var tabs   = document.querySelectorAll('.tab');
+    var panels = document.querySelectorAll('.panel');
+    var order  = ['overview','campaign','ascendancy','gems','gear','passive','runes'];
+    var idx    = order.indexOf(id);
+
+    tabs.forEach(function(t, i) {
+      t.classList.toggle('active', i === idx);
+      t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+
+    panels.forEach(function(p) { p.classList.remove('active'); });
+    var target = document.getElementById('tab-' + id);
+    if (target) target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
