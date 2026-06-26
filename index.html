@@ -100,6 +100,20 @@
     h3 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: .6rem; }
 
     /* ============================================================
+       IMAGE STYLES
+    ============================================================ */
+    .content-image {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: var(--border-radius-lg);
+      margin: 1rem 0;
+      border: 0.5px solid var(--color-border-tertiary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ============================================================
        PAGE WRAPPER
     ============================================================ */
     .page-wrapper {
@@ -620,16 +634,13 @@
 
 <div class="page-wrapper">
 
-  <!-- PAGE HEADER -->
   <div class="page-header">
     <h1>⚡ Stormweaver Build Guide — Runes of Aldur</h1>
     <p>Path of Exile 2 · Patch 0.5.3 · Return of the Ancients</p>
   </div>
 
-  <!-- MAIN WIDGET -->
   <div class="widget">
 
-    <!-- TAB BAR -->
     <div class="tab-bar" role="tablist">
       <button class="tab active" role="tab" aria-selected="true"  onclick="switchTab('overview')">   <i class="ti ti-storm"          aria-hidden="true"></i> Overview</button>
       <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('campaign')">   Campaign</button>
@@ -640,9 +651,6 @@
       <button class="tab"        role="tab" aria-selected="false" onclick="switchTab('runes')">      Runes of Aldur</button>
     </div>
 
-    <!-- ======================================================
-         PANEL: OVERVIEW
-    ====================================================== -->
     <div id="tab-overview" class="panel active" role="tabpanel">
 
       <div class="info-box">
@@ -709,12 +717,7 @@
         </div>
       </div>
 
-    </div><!-- /overview -->
-
-    <!-- ======================================================
-         PANEL: CAMPAIGN
-    ====================================================== -->
-    <div id="tab-campaign" class="panel" role="tabpanel">
+    </div><div id="tab-campaign" class="panel" role="tabpanel">
 
       <div class="info-box">The campaign uses <strong>Spark</strong> as the primary skill from Act 1 all the way through to yellow maps. <strong>Arc</strong> is a viable alternative (starts at level 14). Both share the same Stormweaver ascendancy path.</div>
 
@@ -786,14 +789,11 @@
         <strong>Do NOT</strong> transition to Cast on Critical before T10+ maps with 181+ Spirit available. Earlier transitions waste currency and create dangerous survivability gaps.
       </div>
 
-    </div><!-- /campaign -->
-
-    <!-- ======================================================
-         PANEL: ASCENDANCY
-    ====================================================== -->
-    <div id="tab-ascendancy" class="panel" role="tabpanel">
+    </div><div id="tab-ascendancy" class="panel" role="tabpanel">
 
       <div class="section-label">Recommended ascendancy order</div>
+      
+      <img src="http://googleusercontent.com/image_collection/image_retrieval/16142940054156914082" alt="Stormweaver Ascendancy Tree" class="content-image" />
 
       <div class="asc-row">
         <div class="asc-card" style="border:2px solid var(--color-border-info)">
@@ -827,14 +827,11 @@
         The 4th ascendancy (Shaper of Storms) is the unlock that makes Frostbolt shock enemies with cold damage — enabling the full CoC Comet endgame: every Frostbolt crit → shock → Comet rains from the sky automatically.
       </div>
 
-    </div><!-- /ascendancy -->
-
-    <!-- ======================================================
-         PANEL: SKILL GEMS
-    ====================================================== -->
-    <div id="tab-gems" class="panel" role="tabpanel">
+    </div><div id="tab-gems" class="panel" role="tabpanel">
 
       <div class="section-label">Phase 1 — campaign (Spark build)</div>
+
+      <img src="http://googleusercontent.com/image_collection/image_retrieval/5345395779710369122" alt="Spark Skill" class="content-image" />
 
       <div class="card" style="margin-bottom:12px">
         <div class="card-title">Weapon Set 1 — main damage</div>
@@ -929,14 +926,12 @@
         </div>
       </div>
 
-    </div><!-- /gems -->
-
-    <!-- ======================================================
-         PANEL: GEAR
-    ====================================================== -->
-    <div id="tab-gear" class="panel" role="tabpanel">
+    </div><div id="tab-gear" class="panel" role="tabpanel">
 
       <div class="section-label">Campaign gear priorities</div>
+      
+      <img src="http://googleusercontent.com/image_collection/image_retrieval/2043051592375378885" alt="Gear and Inventory" class="content-image" />
+
       <div class="gear-row">
         <div class="gear-slot">
           <div class="gear-icon"><i class="ti ti-wand" aria-hidden="true" style="color:var(--color-text-info)"></i></div>
@@ -1030,16 +1025,13 @@
         </div>
       </div>
 
-    </div><!-- /gear -->
-
-    <!-- ======================================================
-         PANEL: PASSIVE TREE
-    ====================================================== -->
-    <div id="tab-passive" class="panel" role="tabpanel">
+    </div><div id="tab-passive" class="panel" role="tabpanel">
 
       <div class="info-box">
         Philosophy: <strong>Mana first. Intelligence second. Everything else follows.</strong> Mana = damage (Archmage) + defense (Mind Over Matter). Never take MoM or CI below their thresholds — it kills you faster than enemies do.
       </div>
+
+      <img src="http://googleusercontent.com/image_collection/image_retrieval/5501444080955993490" alt="Passive Skill Tree" class="content-image" />
 
       <div class="passive-row">
         <div class="passive-title">Mana clusters <span class="badge b-blue" style="margin-left:6px;font-size:10px">Top priority</span></div>
@@ -1085,12 +1077,7 @@
         <div class="passive-desc">Reduces Spirit reservation of Cast on Critical. Apply 20% quality to the Cast on Critical gem alongside this node to comfortably hit the 181 Spirit threshold. Also consider Conservative Casting on the amulet anoint.</div>
       </div>
 
-    </div><!-- /passive -->
-
-    <!-- ======================================================
-         PANEL: RUNES OF ALDUR
-    ====================================================== -->
-    <div id="tab-runes" class="panel" role="tabpanel">
+    </div><div id="tab-runes" class="panel" role="tabpanel">
 
       <div class="info-box">
         <i class="ti ti-rune" aria-hidden="true" style="margin-right:5px"></i>
@@ -1164,12 +1151,7 @@
         </div>
       </div>
 
-    </div><!-- /runes -->
-
-  </div><!-- /.widget -->
-</div><!-- /.page-wrapper -->
-
-<script>
+    </div></div></div><script>
   function switchTab(id) {
     var tabs   = document.querySelectorAll('.tab');
     var panels = document.querySelectorAll('.panel');
